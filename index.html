@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Toolkit • Liquid Glass Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.0/color-thief.umd.js"></script>
+</head>
+<body>
+  <!-- ========== HAMBURGER BUTTON ========== -->
+  <div class="hamburger-btn" id="hamburgerBtn" onclick="toggleSidebar()">
+    <svg viewBox="0 0 20 16">
+      <line x1="2" y1="2" x2="18" y2="2" />
+      <line x1="2" y1="8" x2="18" y2="8" />
+      <line x1="2" y1="14" x2="18" y2="14" />
+    </svg>
+  </div>
+
+  <!-- ========== DARK MODE TOGGLE ========== -->
+  <div class="theme-toggle" onclick="toggleTheme()" id="themeToggle">🌙</div>
+
+  <!-- ========== SIDEBAR OVERLAY ========== -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <div class="app-wrapper">
+    <!-- ========== SIDEBAR (DIPERKECIL) ========== -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-title">✦ Toolkit</div>
+
+      <div class="sidebar-btn active" data-tab="split" onclick="selectTool('split')"><span class="icon">💸</span> Split Bill</div>
+      <div class="sidebar-btn" data-tab="calculator" onclick="selectTool('calculator')"><span class="icon">🧮</span> Kalkulator</div>
+      <div class="sidebar-btn" data-tab="qr" onclick="selectTool('qr')"><span class="icon">📱</span> QR Code</div>
+      <div class="sidebar-btn" data-tab="resizer" onclick="selectTool('resizer')"><span class="icon">✂️</span> Resizer</div>
+      <div class="sidebar-btn" data-tab="uptime" onclick="selectTool('uptime')"><span class="icon">📡</span> Uptime</div>
+      <div class="sidebar-btn" data-tab="password" onclick="selectTool('password')"><span class="icon">🔐</span> Password</div>
+      <div class="sidebar-btn" data-tab="palette" onclick="selectTool('palette')"><span class="icon">🎨</span> Palette</div>
+      <div class="sidebar-btn" data-tab="diskon" onclick="selectTool('diskon')"><span class="icon">🧮</span> Diskon</div>
+      <div class="sidebar-btn" data-tab="pomodoro" onclick="selectTool('pomodoro')"><span class="icon">⏱️</span> Pomodoro</div>
+      <div class="sidebar-btn" data-tab="clipboard" onclick="selectTool('clipboard')"><span class="icon">📋</span> Clipboard</div>
+      <div class="sidebar-btn" data-tab="urlcodec" onclick="selectTool('urlcodec')"><span class="icon">🔗</span> URL Codec</div>
+      <div class="sidebar-btn" data-tab="converter" onclick="selectTool('converter')"><span class="icon">📏</span> Converter</div>
+      <div class="sidebar-btn" data-tab="ipcheck" onclick="selectTool('ipcheck')"><span class="icon">🌐</span> Cek IP</div>
+      <div class="sidebar-btn" data-tab="markdown" onclick="selectTool('markdown')"><span class="icon">📝</span> Markdown</div>
+      <div class="sidebar-btn" data-tab="textcase" onclick="selectTool('textcase')"><span class="icon">🔤</span> Text Case</div>
+      <div class="sidebar-btn" data-tab="countdown" onclick="selectTool('countdown')"><span class="icon">⏲️</span> Countdown</div>
+      <div class="sidebar-btn" data-tab="randomgen" onclick="selectTool('randomgen')"><span class="icon">🎲</span> Random</div>
+      <div class="sidebar-btn" data-tab="jsonfmt" onclick="selectTool('jsonfmt')"><span class="icon">📦</span> JSON Fmt</div>
+
+      <!-- ========== SOCIAL MEDIA OWNER SECTION ========== -->
+      <div class="social-owner">
+        <div class="social-title">📱 Connect with Owner</div>
+        <div class="social-links">
+          <a href="https://www.instagram.com/kyzz63_?igsh=MXBmM2w5d3Zrdm5xbw==" target="_blank" class="social-link" title="Instagram"> Instagram</a>
+          <a href="https://www.tiktok.com/@prince.kyzz63?_r=1&_t=ZS-972ULnSi5Ia" target="_blank" class="social-link" title="TikTok"> TikTok</a>
+        </div>
+        <div class="social-links" style="margin-top: 4px;">
+          <a href="https://wa.me/6285189719973" target="_blank" class="social-link" title="WhatsApp">WhatsApp</a>
+          <a href="https://t.me/ibuIuu" target="_blank" class="social-link" title="Telegram">Telegram</a>
+        </div>
+      </div>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-title">📋 History</div>
+      <div class="history-sidebar" id="historySidebar">
+        <div style="font-size:10px;color:var(--text-muted);text-align:center;padding:6px;">Belum ada</div>
+      </div>
+      <button class="clear-history-btn" onclick="clearToolHistory()">🗑️ Hapus</button>
+    </div>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="main-card" id="mainCard">
+      <div class="main-header"><h2 id="mainTitle">Split Bill Calculator</h2></div>
+
+      <!-- 1. Split Bill -->
+      <div class="tool-panel active" id="panel-split">
+        <label>Total Tagihan (Rp)</label>
+        <input type="number" id="billTotal" placeholder="250000" value="">
+        <label>Jumlah Orang</label>
+        <input type="number" id="peopleCount" placeholder="4" value="">
+        <label>Persentase Tip (%)</label>
+        <input type="number" id="tipPercent" placeholder="10" value="">
+        <button onclick="calculateSplit()">Hitung per Orang</button>
+        <div class="result-placeholder" id="splitResult">—</div>
+      </div>
+
+      <!-- NEW: KALKULATOR -->
+      <div class="tool-panel" id="panel-calculator">
+        <div class="calc-display" id="calcDisplay">0</div>
+        <div class="calc-buttons">
+          <div class="calc-btn clear" onclick="calcClear()">C</div>
+          <div class="calc-btn" onclick="calcInput('(')">(</div>
+          <div class="calc-btn" onclick="calcInput(')')">)</div>
+          <div class="calc-btn operator" onclick="calcInput('/')">÷</div>
+          
+          <div class="calc-btn" onclick="calcInput('7')">7</div>
+          <div class="calc-btn" onclick="calcInput('8')">8</div>
+          <div class="calc-btn" onclick="calcInput('9')">9</div>
+          <div class="calc-btn operator" onclick="calcInput('*')">×</div>
+          
+          <div class="calc-btn" onclick="calcInput('4')">4</div>
+          <div class="calc-btn" onclick="calcInput('5')">5</div>
+          <div class="calc-btn" onclick="calcInput('6')">6</div>
+          <div class="calc-btn operator" onclick="calcInput('-')">-</div>
+          
+          <div class="calc-btn" onclick="calcInput('1')">1</div>
+          <div class="calc-btn" onclick="calcInput('2')">2</div>
+          <div class="calc-btn" onclick="calcInput('3')">3</div>
+          <div class="calc-btn operator" onclick="calcInput('+')">+</div>
+          
+          <div class="calc-btn" onclick="calcInput('0')">0</div>
+          <div class="calc-btn" onclick="calcInput('.')">.</div>
+          <div class="calc-btn" onclick="calcBackspace()">⌫</div>
+          <div class="calc-btn equals" onclick="calculateResult()">=</div>
+        </div>
+        <div class="result-placeholder" style="margin-top:12px;" id="calcNote">✨ Klik tombol atau keyboard</div>
+      </div>
+
+      <!-- 2. QR Code -->
+      <div class="tool-panel" id="panel-qr">
+        <label>Teks atau URL</label>
+        <input type="text" id="qrText" placeholder="Tulis Text/Send Link">
+        <button onclick="generateQR()">Buat QR Code</button>
+        <div class="result-placeholder" id="qrcode-placeholder">
+          <div id="qrcode-container"></div>
+          <span id="qr-empty-text">—</span>
+        </div>
+        <button id="qrDownloadBtn" class="secondary hidden" onclick="downloadQR()">⬇ Simpan QR</button>
+      </div>
+
+      <!-- 3. Image Resizer -->
+      <div class="tool-panel" id="panel-resizer">
+        <label>Pilih Gambar</label>
+        <input type="file" id="resizerFile" accept="image/*">
+        <div class="row">
+          <div><label>Lebar (px)</label><input type="number" id="resizeWidth" placeholder="Auto"></div>
+          <div><label>Tinggi (px)</label><input type="number" id="resizeHeight" placeholder="Auto"></div>
+        </div>
+        <label>Kualitas <span id="qualityLabel">0.85</span></label>
+        <input type="range" id="resizeQuality" min="0.1" max="1" step="0.05" value="0.85">
+        <button onclick="resizeImage()">Resize & Download</button>
+        <div class="result-placeholder" id="resizerPlaceholder">—</div>
+        <img id="resizerPreview" class="preview-img hidden" alt="Preview">
+      </div>
+
+      <!-- 4. Uptime Monitor -->
+      <div class="tool-panel" id="panel-uptime">
+        <label>URL Endpoint</label>
+        <input type="url" id="uptimeUrl" placeholder="https://httpbin.org/get" value="">
+        <button onclick="checkUptime()">Cek Sekarang</button>
+        <div class="result-placeholder" id="uptimeResult">—</div>
+      </div>
+
+      <!-- 5. Password Strength -->
+      <div class="tool-panel" id="panel-password">
+        <label>Masukkan Password</label>
+        <input type="text" id="passwordInput" placeholder="Ketik password..." oninput="checkPasswordStrength()">
+        <div class="strength-bar-container"><div class="strength-bar" id="strengthBar"></div></div>
+        <div class="strength-text" id="strengthText">—</div>
+        <div class="result-placeholder" id="passwordResult">—</div>
+      </div>
+
+      <!-- 6. Color Palette -->
+      <div class="tool-panel" id="panel-palette">
+        <label>Pilih Gambar</label>
+        <input type="file" id="paletteFile" accept="image/*" onchange="previewPaletteImage()">
+        <img id="palettePreview" class="preview-img-palette hidden" alt="Preview">
+        <button onclick="extractPalette()">🎨 Ekstrak Palet</button>
+        <div class="result-placeholder" id="paletteResult">—</div>
+        <div class="palette-container" id="paletteContainer"></div>
+      </div>
+
+      <!-- 7. Kalkulator Diskon -->
+      <div class="tool-panel" id="panel-diskon">
+        <label>Harga Awal (Rp)</label>
+        <input type="number" id="diskonHarga" placeholder="100000" value="">
+        <label>Persentase Diskon (%)</label>
+        <input type="number" id="diskonPersen" placeholder="25" value="">
+        <label>Pajak / Biaya Tambahan (%)</label>
+        <input type="number" id="diskonPajak" placeholder="11" value="">
+        <button onclick="hitungDiskon()">🧮 Hitung</button>
+        <div class="result-placeholder" id="diskonResult">—</div>
+        <label style="margin-top:2px;">📋 History</label>
+        <div class="history-list" id="diskonHistory"></div>
+        <button class="secondary" onclick="clearDiskonHistory()">🗑️ Hapus History</button>
+      </div>
+
+      <!-- 8. Pomodoro Timer -->
+      <div class="tool-panel" id="panel-pomodoro">
+        <div class="timer-label" id="pomodoroLabel">🎯 Fokus</div>
+        <div class="timer-display" id="pomodoroDisplay">25:00</div>
+        <div class="timer-status" id="pomodoroStatus">Siap</div>
+        <div class="row">
+          <button onclick="startPomodoro()">▶️ Mulai</button>
+          <button class="secondary" onclick="pausePomodoro()">⏸️ Jeda</button>
+          <button class="danger" onclick="resetPomodoro()">↺ Reset</button>
+        </div>
+        <div class="row" style="margin-top:2px;">
+          <button class="secondary" onclick="setPomodoroMode('focus')" style="font-size:11px;">🎯 Fokus</button>
+          <button class="secondary" onclick="setPomodoroMode('break')" style="font-size:11px;">☕ Istirahat</button>
+          <button class="secondary" onclick="setPomodoroMode('long')" style="font-size:11px;">🌴 Long</button>
+        </div>
+      </div>
+
+      <!-- 9. Clipboard Manager -->
+      <div class="tool-panel" id="panel-clipboard">
+        <label>Teks untuk Disimpan</label>
+        <textarea id="clipboardInput" placeholder="Tulis atau paste teks di sini..."></textarea>
+        <button onclick="saveToClipboard()">💾 Simpan ke Clipboard</button>
+        <label style="margin-top:2px;">📋 Tersimpan</label>
+        <div class="clipboard-list" id="clipboardList"></div>
+        <button class="danger" onclick="clearClipboard()">🗑️ Hapus Semua</button>
+      </div>
+
+      <!-- 10. URL Encoder / Decoder -->
+      <div class="tool-panel" id="panel-urlcodec">
+        <label>Input Teks / URL</label>
+        <textarea id="urlInput" placeholder="Masukkan teks atau URL..."></textarea>
+        <div class="row">
+          <button onclick="encodeURL()">🔒 Encode</button>
+          <button class="secondary" onclick="decodeURL()">🔓 Decode</button>
+        </div>
+        <label>Hasil</label>
+        <div class="result-placeholder" id="urlResult">—</div>
+        <button class="secondary" onclick="copyURLResult()">📋 Copy Hasil</button>
+      </div>
+
+      <!-- 11. Unit Converter -->
+      <div class="tool-panel" id="panel-converter">
+        <label>Kategori</label>
+        <select id="convertCategory" onchange="updateConverterUnits()">
+          <option value="length">📏 Panjang</option>
+          <option value="weight">⚖️ Berat</option>
+          <option value="temperature">🌡️ Suhu</option>
+        </select>
+        <div class="row">
+          <div>
+            <label>Dari</label>
+            <input type="number" id="convertFromValue" placeholder="Nilai" value="1" oninput="convertUnit()">
+            <select id="convertFromUnit" onchange="convertUnit()"></select>
+          </div>
+          <div>
+            <label>Ke</label>
+            <input type="number" id="convertToValue" placeholder="Hasil" readonly>
+            <select id="convertToUnit" onchange="convertUnit()"></select>
+          </div>
+        </div>
+        <button class="secondary" onclick="swapUnits()">🔄 Tukar</button>
+        <div class="result-placeholder active-result" id="convertResult">1 meter = 100 centimeter</div>
+      </div>
+
+      <!-- 12. Cek IP & Link (NEW) -->
+      <div class="tool-panel" id="panel-ipcheck">
+        <label>Cek IP Publik</label>
+        <button onclick="checkIP()">🌐 Cek IP Saya</button>
+        <div class="result-placeholder" id="ipResult">—</div>
+        <label style="margin-top:4px;">Analisis Link/URL</label>
+        <input type="url" id="linkAnalyzeInput" placeholder="https://example.com">
+        <button onclick="analyzeLink()">🔍 Analisis Link</button>
+        <div class="result-placeholder" id="linkAnalyzeResult">—</div>
+      </div>
+
+      <!-- 13. Markdown Previewer (NEW) -->
+      <div class="tool-panel" id="panel-markdown">
+        <label>Markdown Input</label>
+        <textarea id="markdownInput" placeholder="Tulis markdown di sini..." oninput="previewMarkdown()"># Hello World
+Ini **bold** dan *italic*.
+- List item 1
+- List item 2
+
+`code inline`</textarea>
+        <label>Preview</label>
+        <div class="result-placeholder" id="markdownPreview" style="text-align:left;min-height:80px;max-height:180px;overflow-y:auto;">—</div>
+      </div>
+
+      <!-- 14. Text Case Converter (NEW) -->
+      <div class="tool-panel" id="panel-textcase">
+        <label>Input Teks</label>
+        <textarea id="textcaseInput" placeholder="Masukkan teks..."></textarea>
+        <div class="row">
+          <button onclick="convertCase('upper')">UPPERCASE</button>
+          <button onclick="convertCase('lower')">lowercase</button>
+        </div>
+        <div class="row">
+          <button onclick="convertCase('title')">Title Case</button>
+          <button onclick="convertCase('sentence')">Sentence case</button>
+        </div>
+        <div class="row">
+          <button onclick="convertCase('toggle')">tOGGLE cASE</button>
+          <button onclick="convertCase('snake')">snake_case</button>
+        </div>
+        <label>Hasil</label>
+        <div class="result-placeholder" id="textcaseResult">—</div>
+        <button class="secondary" onclick="copyTextCaseResult()">📋 Copy Hasil</button>
+      </div>
+
+      <!-- 15. Countdown Timer (NEW) -->
+      <div class="tool-panel" id="panel-countdown">
+        <label>Jam</label>
+        <input type="number" id="cdHours" value="" min="0" max="23">
+        <label>Menit</label>
+        <input type="number" id="cdMinutes" value="" min="0" max="59">
+        <label>Detik</label>
+        <input type="number" id="cdSeconds" value="" min="0" max="59">
+        <div class="timer-display" id="countdownDisplay">05:00</div>
+        <div class="timer-status" id="countdownStatus">Siap</div>
+        <div class="row">
+          <button onclick="startCountdown()">▶️ Mulai</button>
+          <button class="secondary" onclick="pauseCountdown()">⏸️ Jeda</button>
+          <button class="danger" onclick="resetCountdown()">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- 16. Random Generator (NEW) -->
+      <div class="tool-panel" id="panel-randomgen">
+        <label>Tipe Random</label>
+        <select id="randomType" onchange="updateRandomUI()">
+          <option value="number">🔢 Angka</option>
+          <option value="password">🔐 Password</option>
+          <option value="pick">🎯 Pilih dari List</option>
+        </select>
+        <div id="randomNumberUI">
+          <div class="row">
+            <div><label>Min</label><input type="number" id="randMin" value="1"></div>
+            <div><label>Max</label><input type="number" id="randMax" value="100"></div>
+          </div>
+        </div>
+        <div id="randomPasswordUI" class="hidden">
+          <label>Panjang Password</label>
+          <input type="number" id="randPassLen" value="12" min="4" max="64">
+        </div>
+        <div id="randomPickUI" class="hidden">
+          <label>Daftar (pisah koma)</label>
+          <textarea id="randPickList" placeholder="Apel, Jeruk, Mangga, Anggur">Apel, Jeruk, Mangga, Anggur</textarea>
+        </div>
+        <button onclick="generateRandom()">🎲 Generate</button>
+        <div class="result-placeholder" id="randomResult">—</div>
+      </div>
+
+      <!-- 17. JSON Formatter (NEW) -->
+      <div class="tool-panel" id="panel-jsonfmt">
+        <label>Input JSON</label>
+        <textarea id="jsonInput" placeholder='{"nama":"Budi","umur":25}'></textarea>
+        <div class="row">
+          <button onclick="formatJSON()">✨ Format (Pretty)</button>
+          <button class="secondary" onclick="minifyJSON()">📦 Minify</button>
+        </div>
+        <label>Hasil</label>
+        <div class="result-placeholder" id="jsonResult" style="text-align:left;font-family:monospace;font-size:12px;white-space:pre-wrap;">—</div>
+        <button class="secondary" onclick="copyJSONResult()">📋 Copy Hasil</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

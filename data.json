@@ -1,0 +1,38 @@
+{
+  "defaultValues": {
+    "splitBill": {
+      "total": 250000,
+      "people": 4,
+      "tipPercent": 10
+    },
+    "qrPlaceholder": "Tulis Text/Send Link",
+    "uptimeUrl": "https://httpbin.org/get",
+    "diskon": {
+      "harga": 100000,
+      "persen": 25,
+      "pajak": 11
+    },
+    "countdown": {
+      "hours": 0,
+      "minutes": 5,
+      "seconds": 0
+    },
+    "random": {
+      "min": 1,
+      "max": 100,
+      "passwordLength": 12
+    },
+    "quality": 0.85
+  },
+  "socialMedia": {
+    "instagram": "https://www.instagram.com/kyzz63_?igsh=MXBmM2w5d3Zrdm5xbw==",
+    "tiktok": "https://www.tiktok.com/@prince.kyzz63?_r=1&_t=ZS-972ULnSi5Ia",
+    "whatsapp": "https://wa.me/6285189719973",
+    "telegram": "https://t.me/ibuIuu"
+  },
+  "appInfo": {
+    "name": "Toolkit • Liquid Glass Pro",
+    "version": "1.0.0",
+    "author": "kyzz63"
+  }
+}
